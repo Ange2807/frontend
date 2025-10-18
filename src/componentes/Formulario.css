@@ -1,0 +1,609 @@
+/* ===== VARIABLES CSS ===== */
+:root {
+  /* Colores principales */
+  --formulario-color-primario: #2c3e50;
+  --formulario-color-secundario: #3498db;
+  --formulario-color-exito: #27ae60;
+  --formulario-color-error: #e74c3c;
+  --formulario-color-advertencia: #f39c12;
+  --formulario-color-info: #17a2b8;
+  
+  /* Colores de fondo */
+  --formulario-fondo-principal: #ffffff;
+  --formulario-fondo-secundario: #f8f9fa;
+  --formulario-fondo-input: #ffffff;
+  --formulario-fondo-input-focus: #ffffff;
+  
+  /* Colores de texto */
+  --formulario-texto-principal: #2c3e50;
+  --formulario-texto-secundario: #6c757d;
+  --formulario-texto-placeholder: #adb5bd;
+  --formulario-texto-error: #e74c3c;
+  
+  /* Bordes */
+  --formulario-borde-color: #dee2e6;
+  --formulario-borde-color-focus: #3498db;
+  --formulario-borde-color-error: #e74c3c;
+  --formulario-borde-radius: 8px;
+  --formulario-borde-width: 1px;
+  
+  /* Espaciado */
+  --formulario-espaciado-xs: 4px;
+  --formulario-espaciado-sm: 8px;
+  --formulario-espaciado-md: 16px;
+  --formulario-espaciado-lg: 24px;
+  --formulario-espaciado-xl: 32px;
+  
+  /* Tipografía */
+  --formulario-fuente-titulo: 1.5rem;
+  --formulario-fuente-subtitulo: 1.25rem;
+  --formulario-fuente-etiqueta: 0.875rem;
+  --formulario-fuente-input: 1rem;
+  --formulario-fuente-error: 0.75rem;
+  
+  /* Transiciones */
+  --formulario-transicion: all 0.3s ease;
+  --formulario-transicion-rapida: all 0.15s ease;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.formulario-contenedor {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--formulario-espaciado-lg);
+  background: var(--formulario-fondo-principal);
+  border-radius: var(--formulario-borde-radius);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: var(--formulario-transicion);
+}
+
+/* ===== HEADER DEL FORMULARIO ===== */
+.formulario-header {
+  text-align: center;
+  margin-bottom: var(--formulario-espaciado-xl);
+}
+
+.formulario-titulo {
+  font-size: var(--formulario-fuente-titulo);
+  font-weight: 600;
+  color: var(--formulario-texto-principal);
+  margin: 0 0 var(--formulario-espaciado-sm) 0;
+  line-height: 1.2;
+}
+
+.formulario-subtitulo {
+  font-size: var(--formulario-fuente-subtitulo);
+  font-weight: 500;
+  color: var(--formulario-texto-secundario);
+  margin: 0 0 var(--formulario-espaciado-sm) 0;
+  line-height: 1.3;
+}
+
+.formulario-descripcion {
+  font-size: var(--formulario-fuente-etiqueta);
+  color: var(--formulario-texto-secundario);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ===== MENSAJES GLOBALES ===== */
+.formulario-mensaje {
+  padding: var(--formulario-espaciado-md);
+  border-radius: var(--formulario-borde-radius);
+  margin-bottom: var(--formulario-espaciado-lg);
+  font-size: var(--formulario-fuente-etiqueta);
+  font-weight: 500;
+  text-align: center;
+  transition: var(--formulario-transicion);
+}
+
+.formulario-mensaje.exito {
+  background-color: rgba(39, 174, 96, 0.1);
+  color: var(--formulario-color-exito);
+  border: 1px solid rgba(39, 174, 96, 0.2);
+}
+
+.formulario-mensaje.error {
+  background-color: rgba(231, 76, 60, 0.1);
+  color: var(--formulario-color-error);
+  border: 1px solid rgba(231, 76, 60, 0.2);
+}
+
+/* ===== FORMULARIO ===== */
+.formulario {
+  width: 100%;
+}
+
+.formulario-campos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--formulario-espaciado-lg);
+}
+
+/* ===== CAMPOS ===== */
+.formulario-campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--formulario-espaciado-sm);
+}
+
+.formulario-etiqueta {
+  font-size: var(--formulario-fuente-etiqueta);
+  font-weight: 500;
+  color: var(--formulario-texto-principal);
+  margin-bottom: var(--formulario-espaciado-xs);
+  display: block;
+}
+
+.requerido {
+  color: var(--formulario-color-error);
+  margin-left: var(--formulario-espaciado-xs);
+}
+
+/* ===== INPUTS ===== */
+.formulario-input {
+  width: 100%;
+  padding: var(--formulario-espaciado-md);
+  font-size: var(--formulario-fuente-input);
+  color: var(--formulario-texto-principal);
+  background-color: var(--formulario-fondo-input);
+  border: var(--formulario-borde-width) solid var(--formulario-borde-color);
+  border-radius: var(--formulario-borde-radius);
+  transition: var(--formulario-transicion);
+  box-sizing: border-box;
+}
+
+.formulario-input:focus {
+  outline: none;
+  border-color: var(--formulario-borde-color-focus);
+  background-color: var(--formulario-fondo-input-focus);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.formulario-input::placeholder {
+  color: var(--formulario-texto-placeholder);
+  opacity: 1;
+}
+
+.formulario-input:disabled {
+  background-color: var(--formulario-fondo-secundario);
+  color: var(--formulario-texto-secundario);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.formulario-input.error {
+  border-color: var(--formulario-borde-color-error);
+  background-color: rgba(231, 76, 60, 0.05);
+}
+
+.formulario-input.error:focus {
+  border-color: var(--formulario-borde-color-error);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+/* ===== SELECT ===== */
+.formulario-campo select.formulario-input {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right var(--formulario-espaciado-md) center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: var(--formulario-espaciado-xl);
+}
+
+/* ===== TEXTAREA ===== */
+.formulario-campo textarea.formulario-input {
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* ===== CHECKBOX ===== */
+.formulario-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--formulario-espaciado-sm);
+  cursor: pointer;
+}
+
+.formulario-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--formulario-color-primario);
+}
+
+.formulario-checkbox label {
+  margin: 0;
+  cursor: pointer;
+  font-size: var(--formulario-fuente-etiqueta);
+  color: var(--formulario-texto-principal);
+}
+
+/* ===== RADIO ===== */
+.formulario-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--formulario-espaciado-sm);
+}
+
+.formulario-radio {
+  display: flex;
+  align-items: center;
+  gap: var(--formulario-espaciado-sm);
+  cursor: pointer;
+}
+
+.formulario-radio input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--formulario-color-primario);
+}
+
+.formulario-radio label {
+  margin: 0;
+  cursor: pointer;
+  font-size: var(--formulario-fuente-etiqueta);
+  color: var(--formulario-texto-principal);
+}
+
+/* ===== ERRORES ===== */
+.formulario-error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--formulario-espaciado-xs);
+}
+
+.formulario-error span {
+  font-size: var(--formulario-fuente-error);
+  color: var(--formulario-color-error);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--formulario-espaciado-xs);
+}
+
+.formulario-error span::before {
+  content: "⚠";
+  font-size: 12px;
+}
+
+/* ===== BOTONES ===== */
+.formulario-botones {
+  display: flex;
+  gap: var(--formulario-espaciado-md);
+  margin-top: var(--formulario-espaciado-xl);
+  flex-wrap: wrap;
+}
+
+.formulario-boton {
+  flex: 1;
+  min-width: 120px;
+  padding: var(--formulario-espaciado-md) var(--formulario-espaciado-lg);
+  font-size: var(--formulario-fuente-input);
+  font-weight: 500;
+  color: white;
+  background-color: var(--formulario-color-primario);
+  border: none;
+  border-radius: var(--formulario-borde-radius);
+  cursor: pointer;
+  transition: var(--formulario-transicion);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--formulario-espaciado-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.formulario-boton:hover:not(:disabled) {
+  background-color: #34495e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.3);
+}
+
+.formulario-boton:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(44, 62, 80, 0.3);
+}
+
+.formulario-boton:disabled {
+  background-color: var(--formulario-texto-secundario);
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+.formulario-boton.cargando {
+  pointer-events: none;
+}
+
+/* ===== SPINNER ===== */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== LAYOUTS ===== */
+.formulario-contenedor.layout-horizontal .formulario-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--formulario-espaciado-lg);
+}
+
+.formulario-contenedor.layout-grid .formulario-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--formulario-espaciado-lg);
+}
+
+/* ===== TAMAÑOS ===== */
+.formulario-contenedor.tamano-small {
+  padding: var(--formulario-espaciado-md);
+  max-width: 400px;
+}
+
+.formulario-contenedor.tamano-small .formulario-titulo {
+  font-size: 1.25rem;
+}
+
+.formulario-contenedor.tamano-small .formulario-input {
+  padding: var(--formulario-espaciado-sm);
+  font-size: 0.875rem;
+}
+
+.formulario-contenedor.tamano-large {
+  padding: var(--formulario-espaciado-xl);
+  max-width: 800px;
+}
+
+.formulario-contenedor.tamano-large .formulario-titulo {
+  font-size: 2rem;
+}
+
+.formulario-contenedor.tamano-large .formulario-input {
+  padding: var(--formulario-espaciado-lg);
+  font-size: 1.125rem;
+}
+
+/* ===== TEMAS ===== */
+
+/* Tema Modern */
+.formulario-contenedor.tema-modern {
+  --formulario-color-primario: #667eea;
+  --formulario-color-secundario: #764ba2;
+  --formulario-borde-radius: 12px;
+  --formulario-fondo-principal: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--formulario-fondo-principal);
+  color: white;
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+}
+
+.formulario-contenedor.tema-modern .formulario-titulo,
+.formulario-contenedor.tema-modern .formulario-subtitulo,
+.formulario-contenedor.tema-modern .formulario-etiqueta {
+  color: white;
+}
+
+.formulario-contenedor.tema-modern .formulario-input {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.formulario-contenedor.tema-modern .formulario-input:focus {
+  background-color: white;
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+/* Tema Minimal */
+.formulario-contenedor.tema-minimal {
+  --formulario-color-primario: #2c3e50;
+  --formulario-borde-radius: 4px;
+  --formulario-fondo-principal: #ffffff;
+  background: var(--formulario-fondo-principal);
+  box-shadow: none;
+  border: 1px solid var(--formulario-borde-color);
+}
+
+.formulario-contenedor.tema-minimal .formulario-input {
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+}
+
+.formulario-contenedor.tema-minimal .formulario-input:focus {
+  border-color: var(--formulario-color-primario);
+  box-shadow: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* Tema Dark */
+.formulario-contenedor.tema-dark {
+  --formulario-color-primario: #3498db;
+  --formulario-fondo-principal: #2c3e50;
+  --formulario-fondo-secundario: #34495e;
+  --formulario-fondo-input: #34495e;
+  --formulario-fondo-input-focus: #34495e;
+  --formulario-texto-principal: #ecf0f1;
+  --formulario-texto-secundario: #bdc3c7;
+  --formulario-texto-placeholder: #95a5a6;
+  --formulario-borde-color: #34495e;
+  --formulario-borde-color-focus: #3498db;
+  background: var(--formulario-fondo-principal);
+  color: var(--formulario-texto-principal);
+}
+
+.formulario-contenedor.tema-dark .formulario-input {
+  background-color: var(--formulario-fondo-input);
+  color: var(--formulario-texto-principal);
+  border-color: var(--formulario-borde-color);
+}
+
+.formulario-contenedor.tema-dark .formulario-input:focus {
+  background-color: var(--formulario-fondo-input-focus);
+  border-color: var(--formulario-borde-color-focus);
+}
+
+/* ===== ESTADOS ===== */
+.formulario-contenedor.cargando {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.formulario-contenedor.deshabilitado {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .formulario-contenedor {
+    padding: var(--formulario-espaciado-md);
+    margin: var(--formulario-espaciado-sm);
+  }
+  
+  .formulario-contenedor.layout-horizontal .formulario-campos {
+    grid-template-columns: 1fr;
+  }
+  
+  .formulario-contenedor.layout-grid .formulario-campos {
+    grid-template-columns: 1fr;
+  }
+  
+  .formulario-botones {
+    flex-direction: column;
+  }
+  
+  .formulario-boton {
+    width: 100%;
+  }
+  
+  .formulario-radio-group {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .formulario-contenedor {
+    padding: var(--formulario-espaciado-sm);
+    margin: var(--formulario-espaciado-xs);
+  }
+  
+  .formulario-titulo {
+    font-size: 1.25rem;
+  }
+  
+  .formulario-input {
+    padding: var(--formulario-espaciado-sm);
+  }
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.formulario-contenedor {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.formulario-campo {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+  .formulario-contenedor,
+  .formulario-campo,
+  .formulario-input,
+  .formulario-boton {
+    animation: none;
+    transition: none;
+  }
+  
+  .spinner {
+    animation: none;
+  }
+}
+
+/* Focus visible para mejor accesibilidad */
+.formulario-input:focus-visible,
+.formulario-boton:focus-visible {
+  outline: 2px solid var(--formulario-color-primario);
+  outline-offset: 2px;
+}
+
+/* ===== UTILIDADES ===== */
+.formulario-contenedor.sin-sombra {
+  box-shadow: none;
+}
+
+.formulario-contenedor.sin-borde {
+  border-radius: 0;
+}
+
+.formulario-contenedor.centrado {
+  margin: 0 auto;
+}
+
+.formulario-contenedor.ancho-completo {
+  max-width: none;
+  width: 100%;
+}
+
+/* Toggle de visibilidad de contraseña dentro de inputs */
+.toggle-mask {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.formulario-contenedor.tema-dark .toggle-mask {
+  color: rgba(236,240,241,0.95);
+}
+
+.formulario-contenedor.tema-modern .toggle-mask {
+  color: rgba(44,62,80,0.9);
+}
+
+/* Asegurar que el icono del togglemask */
+.formulario-login .toggle-mask {
+  /* usar color fijo para el icono del toggle (blanco) */
+  color: #ffffff !important;
+}
+
+.formulario-login .toggle-mask svg,
+.formulario-login .toggle-mask svg path,
+.formulario-login .toggle-mask svg circle {
+  /* líneas blancas, relleno oscuro para el icono del ojo */
+  stroke: #ffffff !important;
+  fill: #2c3e50 !important;
+}

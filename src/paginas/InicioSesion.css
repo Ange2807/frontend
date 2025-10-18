@@ -1,0 +1,481 @@
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de fondo con burbujas */
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(1deg); }
+}
+
+/* ===== TARJETA DE LOGIN ===== */
+.login-card {
+  /* tarjeta ligeramente translúcida (blanco transparentoso) */
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border-radius: 20px;
+  padding: 40px 30px 30px 30px;
+  box-shadow: 0 12px 30px rgba(44, 62, 80, 0.09);
+  border: 1px solid rgba(255,255,255,0.45);
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  z-index: 1;
+  /* asegurar contraste del interior */
+  color: var(--formulario-texto-principal);
+}
+
+/* ===== ICONO DE USUARIO ===== */
+.usuario-icono {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.icono-circulo {
+  width: 50px;
+  height: 50px;
+  background: #2c3e50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(44, 62, 80, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+}
+
+.icono-circulo svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== FORMULARIO PERSONALIZADO ===== */
+/* Estilos específicos para cuando el formulario está dentro de la tarjeta de login.
+   Se usan selectores más específicos para no tocar el componente y asegurar la precedencia. */
+.login-card .formulario-contenedor.tema-custom.tamano-medium.layout-vertical,
+.login-card .formulario-contenedor.formulario-login,
+.formulario-login .formulario-contenedor {
+  /* fondo blanco translúcido para destacar sobre la tarjeta */
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgba(44, 62, 80, 0.06);
+  padding: 24px;
+  border-radius: 12px;
+  /* centrar dentro de la tarjeta */
+  margin: 12px auto 0;
+  max-width: 360px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.formulario-login .formulario-header {
+  display: none;
+}
+
+.formulario-login .formulario {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.formulario-login .formulario-campos {
+  gap: 16px;
+  margin-bottom: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* asegurar que los campos llenen el ancho y no centren verticalmente sus contenidos */
+  align-items: stretch;
+}
+
+/* ===== CAMPOS DE INPUT ===== */
+.formulario-login .formulario-campo {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* evitar centrar verticalmente para que el icono (::before) se mantenga estable */
+  align-items: stretch;
+}
+
+.formulario-login .formulario-input {
+  background: #2c3e50;
+  border: none;
+  border-radius: 12px;
+  padding: 18px 20px 18px 55px;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  width: 100%;
+  /* fijar altura y line-height para evitar cambios al escribir */
+  height: 56px;
+  line-height: 20px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(44, 62, 80, 0.2);
+}
+
+.formulario-login .formulario-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+.formulario-login .formulario-input:focus {
+  outline: none;
+  /* evitar mover el input para que los iconos no se desplacen; usar sombra y cambio de fondo */
+  box-shadow: 0 8px 25px rgba(44, 62, 80, 0.3);
+  background: #34495e;
+}
+
+.formulario-login .formulario-input:focus::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Antes: los iconos se colocaban en .formulario-campo::before. Para evitar que
+   se muevan al escribir, los anclamos al propio input via .formulario-input::before
+   y ocultamos el pseudo-elemento anterior. */
+.formulario-login .formulario-campo::before {
+  display: none;
+}
+
+/* Anclar iconos al input para que queden fijos con la altura del input */
+.formulario-login .formulario-input {
+  position: relative;
+}
+
+.formulario-login .formulario-input::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  z-index: 2;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* Icono de email */
+.formulario-login .formulario-input[type="email"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+}
+
+/* Icono de candado */
+.formulario-login .formulario-input[type="password"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z'/%3E%3C/svg%3E");
+}
+
+/* Iconos como elementos reales (span) para evitar movimiento */
+.input-icon-left {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  z-index: 2;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.email-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+}
+
+.lock-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='white' viewBox='0 0 24 24'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z'/%3E%3C/svg%3E");
+}
+
+/* Ajustar padding-left de inputs para que no solapen iconos */
+.formulario-login .formulario-input {
+  padding-left: 55px;
+}
+
+/* ===== BOTÓN DE LOGIN ===== */
+.formulario-login .formulario-botones {
+  margin-top: 0;
+  margin-bottom: 25px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.formulario-login .btn-login {
+  background: #2c3e50;
+  border: none;
+  border-radius: 12px;
+  padding: 18px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(44, 62, 80, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.formulario-login .btn-login:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(44, 62, 80, 0.3);
+  background: #34495e;
+}
+
+.formulario-login .btn-login:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(44, 62, 80, 0.2);
+}
+
+.formulario-login .btn-login:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== OPCIONES ADICIONALES ===== */
+.opciones-adicionales {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0;
+  padding: 0 24px 0 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.remember-me-checkbox {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #2c3e50;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.remember-me-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  accent-color: #2c3e50;
+  cursor: pointer;
+}
+
+.forgot-password {
+  color: #2c3e50;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+  color: #34495e;
+  text-decoration: underline;
+}
+
+/* ===== MENSAJES DE ERROR ===== */
+.formulario-login .formulario-mensaje.error {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+  border: 1px solid rgba(231, 76, 60, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.formulario-login .formulario-mensaje.exito {
+  background: rgba(39, 174, 96, 0.1);
+  color: #27ae60;
+  border: 1px solid rgba(39, 174, 96, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ===== SPINNER PERSONALIZADO ===== */
+.formulario-login .spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 15px;
+  }
+  
+  .login-card {
+    padding: 30px 20px 25px 20px;
+    border-radius: 15px;
+  }
+  
+  .formulario-login .formulario-input {
+    padding: 16px 18px 16px 50px;
+    font-size: 15px;
+  }
+  
+  .formulario-login .btn-login {
+    padding: 16px;
+    font-size: 15px;
+  }
+  
+  .opciones-adicionales {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .remember-me-checkbox {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .login-card {
+    padding: 25px 15px 20px 15px;
+  }
+  
+  .formulario-login .formulario-input {
+    padding: 14px 16px 14px 45px;
+  }
+  
+  .formulario-login .formulario-campo::before {
+    left: 15px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ===== ANIMACIONES DE ENTRADA ===== */
+.login-card {
+  animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.usuario-icono {
+  animation: bounceIn 0.8s ease-out 0.2s both;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.05);
+  }
+  70% {
+    transform: translateX(-50%) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* ===== EFECTOS DE HOVER MEJORADOS ===== */
+.formulario-login .formulario-input:hover:not(:focus) {
+  background: #34495e;
+  /* evitar mover el input en hover para que los iconos permanezcan fijos */
+  box-shadow: 0 6px 20px rgba(44, 62, 80, 0.25);
+}
+
+.formulario-login .btn-login::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.formulario-login .btn-login:hover::before {
+  left: 100%;
+}
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+  .login-container::before,
+  .login-card,
+  .usuario-icono,
+  .formulario-login .formulario-input,
+  .formulario-login .btn-login {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Focus visible para mejor accesibilidad */
+.formulario-login .formulario-input:focus-visible,
+.formulario-login .btn-login:focus-visible {
+  outline: 2px solid #3498db;
+  outline-offset: 2px;
+}
